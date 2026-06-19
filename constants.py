@@ -13,6 +13,13 @@ LINE_WIDTH = 15
 BG_COLOR = (28, 170, 156)
 LINE_COLOR = (23, 145, 135)
 
+CIRCLE_COLOR = (239, 231, 200)
+CIRCLE_WIDTH = 15
+RADIUS = SQUARE_SIZE //4
+
+CROSS_COLOR=(66,66,66)
+CROSS_WIDTH = 20
+OFFSET =50
 # On initialise l'écran ici pour que tout le monde puisse le partager
 pygame.init()
 screen = pygame.display.set_mode((WIDTH, HEIGHT))  # Corrigé : set_mode au lieu de set_set_mode

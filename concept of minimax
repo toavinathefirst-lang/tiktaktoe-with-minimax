@@ -1,0 +1,66 @@
+O -> minimize
+X -> maximize
+
+when we call the minimax the 1st things we want to do is by the way the function to receive a board
+so this case let's say we send as parameter the board
+now the first thing we want to do when we are doing the minimax algorithm is check if we are in terminal
+case so uh in this case we are not on a terminal case because there's no win and the board is not full or there's not um well a draw.Okay , so if the board is not on a terminal case
+,we want to loop through our board and we want to get all of the empty squares.So we already code that function.But what i mean is that we're
+going to get in this case these 3 empty squares.And let's say we can see inthe second row, so this is the second row
+i highligthed the player or the next move .So from this board from the first board to the well the second row
+the player moving is the one of the circle right
+.So is our minimize player  so what we want to do is actually tell that player like okay for each empty square
+ that we have here try marking it and  recursively call the function again until  we reach a terminal case
+ So Let's see what i mean.The first case is going to be this one this board on the left .Um so in this case
+ the minimize player put or marqued a square marked the first square with a circle.Okay so we want to do the same
+ We want to check if we 'r on a terminalscenario and we'r not.So we'r going to do the same things that we did the last time.
+ We'r going to get all empty squares and we want to do the same things.So Let's start with the one on the left.Now the one on
+ the left actually has a terminal case.The terminal case it's that the player that is maximizing so the one with crosses
+ actually well won.Now What happens if we reach a terminal case ?
+ So there are 3 options.Now if player 1 wins and renember player 1 in this example is going to be the circle and
+ player 2 in this example is going to be the cross.Now if player 1 wins , renember he wants to minimize.So we'r going
+ to return like a negative number .So it could be any negative number.Um let's use minus 1 61 for this example.
+ Now if cross of the maximizing player wins , we want to return a positive number .I'm going to use + 1 in this example.
+ And if we have a draw we'r going to return 0 because neither of the player wins.And this is a scenario that although it's not like the best scenario for a player ,
+ It's not actually because you'r managing to get a draw.So we'r going to return 0.Okay.SO in this case,as the player that is maximizing
+ well wins , we want to return a one.A plus one so i'm going put a plus one right here.Actually, let me put it
+ on green .so yeah plus one.So this board leads to an evaluation of plus one.Now, okay , we now check this second
+ branch.So, we do the same things.We check if we are in terminal case scenario and we'r not and do the same things for each empty square we have.
+ And now we actually reach a terminal case scenario here .And is the minimizing player winning.So,we'r going to return
+ minus one(1) for this.Now this board , this one one right here is going to choose.SO i want you to think of the player
+ that is going to make them move on this board.In this case,the minimizing player , right ?So, you can see,the minimizing player
+ was the one  which make that move.Now,what does the minimize player wants ? he wants a negative score.So he's going to choose from all options ,
+ which in this case is only one option.He's going to choose the lowest value.So, in this case minus one.SO this board returns or has an evaluation
+ of minus one as well .Now,this is where thingsstart to get interesting.So we'r now on this board.This board,the player that is moving or
+ the player that is marking a square on on this board is going to be the one that's maximizing the X player,the cross player.
+ So,the maximizing player  wants to obvioously maximize.So he is going to choose the maximum score so in this case this + one.So this board
+ leads to an evaluation of plus one.Now we want to do the same things for  the other branches .I'm going to do it pretty quickly.We'r not on a terminal case here.
+ Now we want to check this one .This is not terminal case.We want to check this one .this is actually a terminal case.Why?because player minimizing player wins .
+ As minimizing player wins, he returns -1.Then this board  is going to choose from all the scores the minimum score.In this case -1.And we do the same this one on the right .It's not a terminal case
+ so we check the following one ,and we reach a terminal case which leads to an evaluation of -1as well.
+ SO i want you to see that from this level to the that is down the maximizing player is the one well marking the next
+ square.However both options leads to an evaluation of -1.So this like this branch it's not going to be good for our maximizing player.
+ So in other words if the maximizing player reaches this branch or starts through this path,he is going to lose.
+ So okay,this boards to an evaluations of minus 1.And we 'r going to do pretty quiclkly the last boards case.
+ So this is not a terminal case.This one is not a terminal case.We chack this one.This is a terminal case because
+ minimizing player wins.And as we know it's going to return -1.Hence this boards return inus one .And now we wants to check
+  the well the next board.this is actually a terminal case because our maximieng player wins.So we return  a +1Now renemebr which player doing the next move? the in this case the maximizing player.So he's going to choosewell obviously the positive one evaluation
+  boaard.So this boards leads to an evaluationof plus one .And now we'v reached the final step of our algorithm.
+  So it's basically our main board.So this one right herehas now completed all the possible branches and all the possible combinations and it has the 3 possible
+  outputs in this case +1, minus one and plus one.So again what player is the one making the move from this level to
+  the one taht is down is going to be the minimizing player .So what does minimize player wants ?
+  He wants to minimize.SO and this is pretty cool , we know or we can that the minimizing player is not going to go for thi board neither for this board
+  .Hence for the board below those well branches.so he 's going to choose this board on green right here or in other words this path.And as this path
+  we already know that even though the maximizing player plays perfectly the player that is going to win is going to be
+   the minimizing player .So we get let me put it in green  we get that this main board has an evaluation of minus one .O in other words,
+   This is a boards where the minimizing player or this the player with the circle is going to win.And if you see it,it's pretty obvious.So the next player to move is the circle
+   .So he basically can put the circle here .Why? Because he's blocking the maximizing player win.So he puts a circle here.Then t doesn't matter where the maximizing player
+   puts the move or marks the square the  minimizing player is going to win with both options.So this is the first options which is
+   this case scenario right and the second option is it's going to be  the following.if he puts a circle here ,
+   maximizing blocks here,he then puts a circle here ,so he's going to win also,which is this case scenario right here.So yeah this is the minimaw algorithm.I hope it's little bit more clear.
+   I know it's quite confusing,but this will help us get a little bit more into it before coding
+
+ Terminal Case / Base Case
+ 1) player 1 wins
+ 2)player 2 wins
+ 3) draw

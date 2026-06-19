@@ -5,7 +5,10 @@ from constants import *
 class Game:
     def __init__(self):
         self.board = Board()
+        #self.ai =AI()
         self.player =1  #1-cross #2-circles
+        self.gamemode ="pvp" #pvp or ai
+        self.running =True
         self.show_lines()
 
     @staticmethod

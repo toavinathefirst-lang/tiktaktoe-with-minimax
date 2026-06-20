@@ -11,6 +11,7 @@ pygame.display.set_caption("Tic Tac Toe AI")
 def main():
     game = Game()
     board =game.board
+    ai=game.ai
 #main loop
     while True:
         for event in pygame.event.get():
@@ -23,12 +24,29 @@ def main():
                 row=pos[1] // SQUARE_SIZE
                 col=pos[0] // SQUARE_SIZE
 
-                if board.empty_sqr(row,col):
-                    game.board.mark_sqr(row,col,game.player)
-                    game.draw_fig(row,col)
-                    game.next_turn()
-                    print(board.squares)
+                if board.empty_sqr(row,col) and game.running:
+                    game.make_move(row,col)
 
+                    if game.is_over():
+                        game.running =False
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_g:
+                    game.change_game_mode()
+                if event.key == pygame.K_0:
+                    game.ai.level =0
+                if event.key == pygame.K_1:
+                    game.ai.level =1
+                if event.key == pygame.K_r:
+                    game.reset()
+                    board=game.board
+                    ai=game.ai
+        if game.game_mode =="ai" and game.player == ai.player and game.running:
+            #update the screen
+            pygame.display.update()
+
+            #ai methods
+            row,col =ai.eval(board)
+            game.make_move(row,col)
         pygame.display.update()
 
 
